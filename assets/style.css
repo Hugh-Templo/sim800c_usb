@@ -1,0 +1,261 @@
+:root {
+    --bg: #f4faf6;
+    --panel: #ffffff;
+    --line: #d8e7dd;
+    --text: #1f3528;
+    --muted: #5f7a69;
+    --primary: #1f8f4f;
+    --primary-dark: #176f3d;
+    --bubble-in: #e7f7ee;
+    --bubble-out: #1f8f4f;
+}
+
+* {
+    box-sizing: border-box;
+    font-family: "Segoe UI", Tahoma, Arial, sans-serif;
+}
+
+body {
+    margin: 0;
+    color: var(--text);
+    background: var(--bg);
+}
+
+.layout {
+    display: grid;
+    grid-template-columns: 320px 1fr;
+    height: 100vh;
+}
+
+.sidebar {
+    border-right: 1px solid var(--line);
+    background: linear-gradient(180deg, #103a25 0%, #1f5a3a 100%);
+    color: #e9fff2;
+    padding: 20px 12px;
+}
+
+.brand {
+    font-weight: 700;
+    font-size: 18px;
+    margin-bottom: 0;
+}
+
+.sidebar-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin: 0 8px 14px;
+}
+
+.compose-btn {
+    width: 34px;
+    height: 34px;
+    border: 1px solid rgba(255, 255, 255, 0.22);
+    border-radius: 9px;
+    background: rgba(255, 255, 255, 0.08);
+    color: #eafff1;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.compose-btn:hover {
+    background: rgba(255, 255, 255, 0.16);
+}
+
+.compose-btn svg {
+    width: 18px;
+    height: 18px;
+    fill: currentColor;
+}
+
+.sidebar-header {
+    margin: 0 8px 14px;
+    font-size: 12px;
+    opacity: 0.95;
+}
+
+.status-pill {
+    display: inline-block;
+    margin-left: 4px;
+    padding: 2px 8px;
+    border-radius: 999px;
+    font-weight: 700;
+    font-size: 11px;
+}
+
+.status-online {
+    background: #9be3ba;
+    color: #0f3925;
+}
+
+.status-offline {
+    background: #f4ccd0;
+    color: #631e28;
+}
+
+.sidebar-title {
+    font-size: 12px;
+    opacity: 0.9;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    margin: 0 8px 10px;
+}
+
+.thread-list {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    overflow-y: auto;
+    max-height: calc(100vh - 90px);
+}
+
+.thread-item {
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    border-radius: 10px;
+    padding: 10px;
+    cursor: pointer;
+    background: rgba(255, 255, 255, 0.06);
+}
+
+.thread-item.active {
+    background: #9be3ba;
+    color: #0c2b1c;
+}
+
+.thread-phone {
+    font-weight: 600;
+    margin-bottom: 6px;
+}
+
+.thread-preview {
+    font-size: 12px;
+    opacity: 0.9;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.chat-panel {
+    display: grid;
+    grid-template-rows: auto 1fr auto;
+    height: 100vh;
+}
+
+.chat-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 18px 24px;
+    border-bottom: 1px solid var(--line);
+    background: var(--panel);
+}
+
+.chat-header h1 {
+    margin: 0;
+    font-size: 22px;
+}
+
+.muted {
+    margin: 4px 0 0;
+    color: var(--muted);
+    font-size: 13px;
+}
+
+.messages {
+    padding: 20px 24px;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.message {
+    max-width: 72%;
+    padding: 12px 14px;
+    border-radius: 12px;
+    box-shadow: 0 1px 2px rgba(15, 41, 28, 0.08);
+}
+
+.message.incoming {
+    align-self: flex-start;
+    background: var(--bubble-in);
+}
+
+.message.outgoing {
+    align-self: flex-end;
+    color: #fff;
+    background: var(--bubble-out);
+}
+
+.meta {
+    margin-top: 6px;
+    font-size: 11px;
+    opacity: 0.75;
+}
+
+.composer {
+    border-top: 1px solid var(--line);
+    background: var(--panel);
+    padding: 14px 18px;
+    display: grid;
+    grid-template-columns: 260px 1fr 100px;
+    gap: 10px;
+}
+
+.composer input,
+.composer textarea {
+    width: 100%;
+    border: 1px solid #bfd8c8;
+    border-radius: 9px;
+    padding: 10px;
+    font-size: 14px;
+}
+
+.composer textarea {
+    min-height: 42px;
+    max-height: 180px;
+    resize: vertical;
+}
+
+.btn {
+    border: none;
+    border-radius: 9px;
+    padding: 10px 14px;
+    cursor: pointer;
+    font-weight: 600;
+}
+
+.btn-primary {
+    background: var(--primary);
+    color: #fff;
+}
+
+.btn-primary:hover {
+    background: var(--primary-dark);
+}
+
+.btn-secondary {
+    background: #edf4ef;
+    color: #284838;
+}
+
+.empty {
+    color: var(--muted);
+    text-align: center;
+    margin-top: 30px;
+}
+
+@media (max-width: 900px) {
+    .layout {
+        grid-template-columns: 1fr;
+    }
+    .sidebar {
+        display: none;
+    }
+    .composer {
+        grid-template-columns: 1fr;
+    }
+}
+
